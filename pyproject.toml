@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-context-compressor"
+version = "0.1.0"
+description = "Compare truncation and extractive summarization policies for agent conversation history under a token budget, measuring how many key facts survive."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "agent-context-compressor contributors" }]
+keywords = ["ai-agents", "llm-agents", "context-window", "summarization", "python"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+agent-context-compressor = "agent_context_compressor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
